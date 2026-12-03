@@ -17,6 +17,7 @@ fn main() {
     };
 
     let mut square_counts: i32 = 0;
+    let mut rotated_square_counts: i32 = 0;
     for i in 0..forest.len() {
         for j in 0..forest[i].len() {
             if forest[i][j] == '#' {
@@ -30,7 +31,7 @@ fn main() {
                     let mut rotation_count: usize = 1;
                     while rotation_count+count+i < forest.len() && (j as i32)-(rotation_count as i32) >= 0 {
                         if forest[i+count][j-rotation_count] == '#' && forest[i+rotation_count][j+count] == '#' && forest[i+count+rotation_count][j+count-rotation_count] == '#' {
-                            square_counts += 1;
+                            rotated_square_counts += 1;
                         }
                         rotation_count += 1;
                     }
@@ -41,4 +42,5 @@ fn main() {
         }
     }
     println!("Square counts: {}", square_counts);
+    println!("Rotated square counts: {}", rotated_square_counts + square_counts);
 }
